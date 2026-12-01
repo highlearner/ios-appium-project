@@ -1,0 +1,8 @@
+{
+  "platformName": "iOS",
+  "appium:automationName": "XCUITest",
+  "appium:deviceName": "iPhone 17",
+  "appium:platformVersion": "26.5",
+  "appium:app": "/Users/AT/Desktop/Appium/webDriverIO/apps/wdiodemoapp.app",
+  "appium:newCommandTimeout": 3600
+}
