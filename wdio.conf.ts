@@ -3,14 +3,14 @@ export const config: WebdriverIO.Config = {
     tsConfigPath: './tsconfig.e2e.json',
     port: 4723,
 
-    // Де лежать тести
+    // Where the tests live
     specs: ['./test/specs/**/*.ts'],
     exclude: [],
 
-    // Один симулятор — один потік
+    // One simulator, one worker
     maxInstances: 1,
 
-    // Налаштування пристрою і застосунку
+    // Device and app settings
     capabilities: [{
         platformName: 'iOS',
         'appium:automationName': 'XCUITest',
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
     connectionRetryTimeout: 600000,
     connectionRetryCount: 3,
 
-    // Appium запускається автоматично
+    // Appium is started automatically
     services: ['appium'],
 
     framework: 'mocha',
@@ -36,7 +36,7 @@ export const config: WebdriverIO.Config = {
         timeout: 600000,
     },
 
-    // Скріншот, якщо тест впав
+    // Take a screenshot when a test fails
     afterTest: async function (_test, _context, { passed }) {
         if (!passed) {
             await browser.takeScreenshot();

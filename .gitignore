@@ -1,24 +1,24 @@
-# Залежності
+# Dependencies
 node_modules/
 
-# Зібраний застосунок (кладеться в apps/ вручну)
+# Built app (put into apps/ manually)
 apps/
 
-# Звіти й артефакти тестів
+# Test reports and artifacts
 allure-results/
 allure-report/
 logs/
 *.log
 screenshots/
 
-# Секрети
+# Secrets
 .env
 .env.*
 
 # macOS
 .DS_Store
 
-# Редактор (спільні налаштування .vscode/settings.json лишаємо)
+# Editor (keep shared .vscode/settings.json)
 .vscode/*
 !.vscode/settings.json
 .idea/

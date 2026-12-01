@@ -16,7 +16,7 @@ export async function openAppFromHomeScreen(maxPages = 5) {
             await appIcon().click();
             await driver.waitUntil(
                 async () => (await driver.execute('mobile: queryAppState', { bundleId: BUNDLE_ID })) === 4,
-                { timeoutMsg: `${APP_NAME} не відкрився після тапу по іконці` },
+                { timeoutMsg: `${APP_NAME} did not open after tapping its icon` },
             );
             return;
         }

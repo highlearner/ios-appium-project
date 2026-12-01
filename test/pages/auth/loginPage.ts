@@ -1,3 +1,5 @@
+import { typeInto } from '../../helpers/input.ts';
+
 export default class LoginPage {
     get loginTab() {
         return $('~Login');
@@ -24,25 +26,12 @@ export default class LoginPage {
         await this.emailField.waitForDisplayed();
     }
 
-    // setValue/addValue на цьому симуляторі губить символи (у полі пароля — всі літери),
-    // тому фокусуємо поле і друкуємо через mobile: keys
-    private async typeInto(field: ChainablePromiseElement, text: string): Promise<void> {
-        await field.clearValue();
-        await field.click();
-        await driver.waitUntil(() => driver.isKeyboardShown(), {
-            timeoutMsg: 'Клавіатура не з\'явилась',
-        });
-        if (text) {
-            await driver.execute('mobile: keys', { keys: text.split('') });
-        }
-    }
-
     async enterEmail(email: string): Promise<void> {
-        await this.typeInto(this.emailField, email);
+        await typeInto(this.emailField, email);
     }
 
     async enterPassword(password: string): Promise<void> {
-        await this.typeInto(this.passwordField, password);
+        await typeInto(this.passwordField, password);
     }
 
     async login(email: string, password: string): Promise<void> {
@@ -73,7 +62,7 @@ export default class LoginPage {
         await expect($(`~${msg}`)).not.toBeDisplayed();
     }
 
-    // Текст помилки має 2 елементи з однаковим id (контейнер і сам текст), тому strict: false
+    // Error text has 2 elements with the same id (container and text), hence strict: false
     errorText(msg: string) {
         return $(`~${msg}`, { strict: false });
     }

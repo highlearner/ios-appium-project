@@ -1,4 +1,4 @@
-// Тестові дані для логіну (wdio demo app: email має бути валідним, пароль — мінімум 8 символів)
+// Login test data (wdio demo app: email must be valid, password needs at least 8 characters)
 export const loginData = {
     valid: {
         email: 'test.user@example.com',
@@ -36,7 +36,7 @@ export const loginData = {
     },
 };
 
-// Тексти повідомлень валідації
+// Validation and alert messages
 export const loginMessages = {
     invalidEmail: 'Please enter a valid email address',
     shortPassword: 'Please enter at least 8 characters',
