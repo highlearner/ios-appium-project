@@ -12,12 +12,12 @@ describe('forms tests', () => {
         await forms.resetForm();
     });
 
-    it('FM-01 Text input', async () => {
+    it('FM-01 Text input @smoke', async () => {
         await forms.typeText(formsData.inputText);
         await forms.expectInputResult(formsData.inputText);
     });
 
-    it('FM-02 Switch', async () => {
+    it('FM-02 Switch @smoke', async () => {
         await forms.expectSwitchState(false, formsMessages.switchOff);
         await forms.toggleSwitch();
         await forms.expectSwitchState(true, formsMessages.switchOn);

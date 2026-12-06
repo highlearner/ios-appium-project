@@ -9,9 +9,3 @@ export const appData = {
 export const appStates = {
     runningInForeground: 4,
 };
-
-// WebView test data: the Webview tab loads https://webdriver.io (needs internet)
-export const webviewData = {
-    titlePart: 'WebdriverIO',
-    headingSelector: 'h1',
-};

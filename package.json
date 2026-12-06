@@ -21,7 +21,9 @@
     "wdio": "wdio run ./wdio.conf.ts",
     "inspector": "appium --use-plugins=inspector --allow-cors",
     "typecheck": "tsc -p tsconfig.json",
-    "report": "allure generate allure-results --clean -o allure-report && allure open allure-report"
+    "report": "allure generate allure-results --clean -o allure-report && allure open allure-report",
+    "smoke": "wdio run ./wdio.conf.ts --mochaOpts.grep @smoke",
+    "regression": "wdio run ./wdio.conf.ts"
   },
   "allowScripts": {
     "esbuild@0.28.2": true

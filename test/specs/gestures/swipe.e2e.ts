@@ -13,7 +13,7 @@ describe('swipe tests', () => {
         await swipe.resetScreen(cardsCount);
     });
 
-    it('SW-01 Swipe left', async () => {
+    it('SW-01 Swipe left @smoke', async () => {
         await swipe.swipeLeft();
         await swipe.expectCurrentCard(secondCard.index, secondCard.title, cardsCount);
     });

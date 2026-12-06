@@ -12,7 +12,6 @@ export const config: WebdriverIO.Config = {
         auth: ['./test/specs/auth/*.ts'],
         forms: ['./test/specs/forms/*.ts'],
         gestures: ['./test/specs/gestures/*.ts'],
-        webview: ['./test/specs/webview/*.ts'],
         app: ['./test/specs/app/*.ts'],
     },
 

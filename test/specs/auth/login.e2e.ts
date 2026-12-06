@@ -12,7 +12,7 @@ describe('login tests', () => {
         await login.resetForm();
     });
 
-    it('Enter a valid email and password', async () => {
+    it('Enter a valid email and password @smoke', async () => {
         await login.login(loginData.valid.email, loginData.valid.password);
         await login.expectSuccessMessageVisible(loginMessages.success);
     });

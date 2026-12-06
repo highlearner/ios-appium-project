@@ -8,7 +8,7 @@ describe('app state tests', () => {
     const forms = new FormsPage();
     const login = new LoginPage();
 
-    it('AS-01 App is active', async () => {
+    it('AS-01 App is active @smoke', async () => {
         await app.expectState(appStates.runningInForeground);
     });
 

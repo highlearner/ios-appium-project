@@ -12,7 +12,7 @@ describe('sign up tests', () => {
         await signup.resetForm();
     });
 
-    it('Successful sign up', async () => {
+    it('Successful sign up @smoke', async () => {
         const { email, password, repeatPassword } = signupData.valid;
         await signup.signUp(email, password, repeatPassword);
         await signup.expectSuccessMessageVisible(signupMessages.success);

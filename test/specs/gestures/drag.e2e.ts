@@ -12,7 +12,7 @@ describe('drag tests', () => {
         await drag.resetPuzzle();
     });
 
-    it('DR-01 One puzzle piece', async () => {
+    it('DR-01 One puzzle piece @smoke', async () => {
         await drag.dragPiece(dragData.firstPiece);
         await drag.expectPiecePlaced(dragData.firstPiece);
     });

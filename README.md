@@ -26,8 +26,9 @@ Appium is started automatically by `@wdio/appium-service`, no separate server is
 ## Running tests
 
 ```bash
-npm run wdio                      # all tests
-npm run wdio -- --suite auth      # one group: auth, forms, gestures, webview, app
+npm run smoke                     # smoke: tests tagged @smoke, the critical happy paths
+npm run regression                # regression: all tests
+npm run wdio -- --suite auth      # one group: auth, forms, gestures, app
 npm run wdio -- --spec test/specs/forms/forms.e2e.ts   # one file
 npm run report                    # build and open the Allure report
 npm run typecheck                 # TypeScript check
@@ -54,8 +55,10 @@ wdio.conf.ts    capabilities, suites, reporters
 | Forms | text input, switch, dropdown, active button alert, alert buttons, inactive button |
 | Swipe | swipe left, to the last card, swipe back, scroll to a hidden element |
 | Drag | one puzzle piece, full puzzle, reset with Retry |
-| WebView | WEBVIEW context, web page check, back to native |
 | App state | app is active, backgrounding, restart |
+
+Smoke tests (`@smoke` in the test title): valid login, successful sign up, text input, switch,
+swipe left, one puzzle piece, app is active. To add a test to smoke, append ` @smoke` to its title.
 
 ## Notes
 
@@ -63,5 +66,4 @@ wdio.conf.ts    capabilities, suites, reporters
 - Password fields are typed key by key with `mobile: keys`, because `setValue` drops letters in secure fields on this simulator (`test/helpers/input.ts`).
 - `appium:autoFillPasswords: false` turns off the iOS "Use Strong Password?" panel on the sign up form.
 - Sign up passwords do not start with an uppercase letter: a leading capital is typed differently in the two password fields on this simulator.
-- The WebView tab loads https://webdriver.io, so WebView tests need internet.
 - Landscape is not tested: the iPhone build of the app supports portrait only.
