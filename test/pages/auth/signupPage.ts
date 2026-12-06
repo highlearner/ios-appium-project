@@ -1,8 +1,9 @@
+import BasePage from '../basePage.ts';
 import { typeInto } from '../../helpers/input.ts';
 
-export default class SignupPage {
-    get loginTab() {
-        return $('~Login');
+export default class SignupPage extends BasePage {
+    constructor() {
+        super('Login');
     }
 
     get signUpFormBtn() {
@@ -33,13 +34,13 @@ export default class SignupPage {
         return $('~button-LOGIN');
     }
 
-    get alertOkBtn() {
-        return $('~OK');
+    protected async isOpened(): Promise<boolean> {
+        return this.emailField.isDisplayed();
     }
 
-    // Opens the Login tab from the start screen; the tab id is unique only outside the Login screen
+    // The Login tab opens the login form, switch to sign up after it
     async open(): Promise<void> {
-        await this.loginTab.click();
+        await super.open();
         await this.openSignUpForm();
     }
 
@@ -72,16 +73,10 @@ export default class SignupPage {
         await this.signUpBtn.click();
     }
 
-    async closeAlert(): Promise<void> {
-        await this.alertOkBtn.click();
-    }
-
     // Resets the form between tests without restarting the app.
     // Error texts stay, but they are re-evaluated on the next SIGN UP tap
     async resetForm(): Promise<void> {
-        if (await this.alertOkBtn.isExisting()) {
-            await this.closeAlert();
-        }
+        await this.closeAlertIfShown();
         await this.emailField.clearValue();
         await this.passwordField.clearValue();
         if (await this.repeatPasswordField.isDisplayed()) {
@@ -91,20 +86,15 @@ export default class SignupPage {
 
     //assertions
     async expectSuccessMessageVisible(msg: string): Promise<void> {
-        await expect($(`~${msg}`)).toBeDisplayed();
-    }
-
-    // Error text has 2 elements with the same id (container and text), hence strict: false
-    errorText(msg: string) {
-        return $(`~${msg}`, { strict: false });
+        await this.expectTextVisible(msg);
     }
 
     async expectErrorVisible(msg: string): Promise<void> {
-        await expect(this.errorText(msg)).toBeDisplayed();
+        await this.expectTextVisible(msg);
     }
 
     async expectErrorHidden(msg: string): Promise<void> {
-        await expect(this.errorText(msg)).not.toBeDisplayed();
+        await this.expectTextHidden(msg);
     }
 
     async expectSignUpFormShown(): Promise<void> {

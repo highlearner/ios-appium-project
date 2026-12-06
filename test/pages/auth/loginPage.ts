@@ -1,8 +1,9 @@
+import BasePage from '../basePage.ts';
 import { typeInto } from '../../helpers/input.ts';
 
-export default class LoginPage {
-    get loginTab() {
-        return $('~Login');
+export default class LoginPage extends BasePage {
+    constructor() {
+        super('Login');
     }
 
     get emailField() {
@@ -13,17 +14,12 @@ export default class LoginPage {
         return $('~input-password');
     }
 
-    get loginBtn(){
+    get loginBtn() {
         return $('~button-LOGIN');
     }
 
-    get alertOkBtn() {
-        return $('~OK');
-    }
-
-    async open(): Promise<void> {
-        await this.loginTab.click();
-        await this.emailField.waitForDisplayed();
+    protected async isOpened(): Promise<boolean> {
+        return this.emailField.isDisplayed();
     }
 
     async enterEmail(email: string): Promise<void> {
@@ -40,39 +36,28 @@ export default class LoginPage {
         await this.loginBtn.click();
     }
 
-    async closeAlert(): Promise<void> {
-        await this.alertOkBtn.click();
-    }
-
     //reset form
     async resetForm(): Promise<void> {
-        if (await this.alertOkBtn.isExisting()) {
-            await this.closeAlert();
-        }
+        await this.closeAlertIfShown();
         await this.emailField.clearValue();
         await this.passwordField.clearValue();
     }
 
     //assertions
-    async expectSuccessMessageVisible(msg: string): Promise<void>{
-        await expect($(`~${msg}`)).toBeDisplayed();
+    async expectSuccessMessageVisible(msg: string): Promise<void> {
+        await this.expectTextVisible(msg);
     }
 
     async expectSuccessMessageHidden(msg: string): Promise<void> {
-        await expect($(`~${msg}`)).not.toBeDisplayed();
-    }
-
-    // Error text has 2 elements with the same id (container and text), hence strict: false
-    errorText(msg: string) {
-        return $(`~${msg}`, { strict: false });
+        await this.expectTextHidden(msg);
     }
 
     async expectErrorVisible(msg: string): Promise<void> {
-        await expect(this.errorText(msg)).toBeDisplayed();
+        await this.expectTextVisible(msg);
     }
 
     async expectErrorHidden(msg: string): Promise<void> {
-        await expect(this.errorText(msg)).not.toBeDisplayed();
+        await this.expectTextHidden(msg);
     }
 
     async expectPasswordHidden(password: string): Promise<void> {

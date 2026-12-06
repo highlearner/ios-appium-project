@@ -1,16 +1,16 @@
-import loginPage from '../../pages/auth/loginPage.ts';
+import LoginPage from '../../pages/auth/loginPage.ts';
 import { loginData, loginMessages } from '../../data/loginData.ts';
 
 describe('login tests', () => {
-    const login = new loginPage();
+    const login = new LoginPage();
 
-    before(async ()=>{
+    before(async () => {
         await login.open();
-    })
+    });
 
-    afterEach(async ()=>{
+    afterEach(async () => {
         await login.resetForm();
-    })
+    });
 
     it('Enter a valid email and password', async () => {
         await login.login(loginData.valid.email, loginData.valid.password);

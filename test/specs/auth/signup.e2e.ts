@@ -1,8 +1,8 @@
-import signupPage from '../../pages/auth/signupPage.ts';
+import SignupPage from '../../pages/auth/signupPage.ts';
 import { signupData, signupMessages } from '../../data/signupData.ts';
 
 describe('sign up tests', () => {
-    const signup = new signupPage();
+    const signup = new SignupPage();
 
     before(async () => {
         await signup.open();
